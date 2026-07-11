@@ -6,20 +6,22 @@ import { ThemeProvider } from '@mui/material/styles'
 
 import { store } from './store/store'
 import { appTheme } from './theme/appTheme'
+import { getPrefs } from './services/system/system.service'
 import { ThemeModeSync } from './components/ThemeModeSync/ThemeModeSync'
 import App from './App'
 
 import './i18n'
 import './assets/styles/main.scss'
 
+const initialPrefs = getPrefs()
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <ThemeProvider
         theme={appTheme}
-        defaultMode='light'
-        modeStorageKey='hackaton-mui-mode'
-        disableTransitionOnChange
+        defaultMode={initialPrefs.isDarkMode ? 'dark' : 'light'}
+        storageManager={null}
       >
         <ThemeModeSync />
         <Router>

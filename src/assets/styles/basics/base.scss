@@ -8,6 +8,14 @@ body,
   min-height: 100%;
 }
 
+html {
+  color-scheme: light;
+}
+
+html.dark-mode {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -24,4 +32,35 @@ select {
 
 a {
   color: inherit;
+}
+
+/* Temporary class toggled by ThemeModeSync during mode change */
+html.theme-transition,
+html.theme-transition body,
+html.theme-transition #root,
+html.theme-transition .app-container,
+html.theme-transition .page-container,
+html.theme-transition [class*='-container'],
+html.theme-transition .MuiPaper-root,
+html.theme-transition .MuiButton-root,
+html.theme-transition .MuiIconButton-root,
+html.theme-transition .MuiToggleButton-root,
+html.theme-transition .MuiOutlinedInput-root,
+html.theme-transition .MuiInputBase-root,
+html.theme-transition .MuiFormLabel-root,
+html.theme-transition .MuiDivider-root,
+html.theme-transition .MuiAccordion-root,
+html.theme-transition .MuiStepLabel-root,
+html.theme-transition .MuiLinearProgress-root,
+html.theme-transition .playground-section,
+html.theme-transition .app-header-container,
+html.theme-transition .app-header-link {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    box-shadow 0.4s ease,
+    outline-color 0.4s ease !important;
 }

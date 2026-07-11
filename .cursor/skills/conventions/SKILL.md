@@ -195,7 +195,8 @@ Single source of truth for color values: `src/theme/tokens.ts`.
 
 Rules:
 
-- Toggle dark mode only via `setPrefs({ ...prefs, isDarkMode })` — never set `html` class or MUI mode by hand in feature code
+- Toggle dark mode only via `setPrefs({ ...prefs, isDarkMode })` — persists to localStorage via `systemService`; never set `html` class or MUI mode by hand in feature code
+- Theme transitions: `ThemeModeSync` adds `html.theme-transition` briefly; do not fight it with `transition: none` on surfaces
 - SCSS dark overrides use **`html.dark-mode &`** (or nested under `html.dark-mode`), **not** per-component `className="dark-mode"`
 - Do **not** sprinkle `prefs.isDarkMode ? 'dark-mode' : ''` on CustomMui roots — portals already inherit from `html`
 - Colors/surfaces go through CSS vars (`--surface-color`, `--text-color`, `--border-color`, …) so light/dark swap automatically

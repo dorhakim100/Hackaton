@@ -1,5 +1,5 @@
 import { Prefs } from '../../types/system/Prefs'
-import { getDefaultsPrefs } from '../../services/system/system.service'
+import { getPrefs } from '../../services/system/system.service'
 
 export const SET_PREFS = 'SET_PREFS'
 export const LOADING_START = 'LOADING_START'
@@ -12,7 +12,7 @@ export interface SystemState {
 
 const initialState: SystemState = {
   isLoading: false,
-  prefs: getDefaultsPrefs(),
+  prefs: getPrefs(),
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
