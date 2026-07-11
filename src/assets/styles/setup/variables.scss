@@ -1,36 +1,3 @@
-:root {
-  --primary-color: #0b6e4f;
-  --primary-color-dark: #084c37;
-  --primary-color-light: #3d9b7a;
-
-  --surface-color: #f7f5f2;
-  --surface-elevated: #ffffff;
-  --border-color: #e2ddd6;
-  --text-color: #1a1a1a;
-  --text-muted: #5c5c5c;
-
-  --danger-color: #c0392b;
-
-  --dark-surface: #1c1f24;
-  --dark-surface-elevated: #252a31;
-  --dark-border: #2e333b;
-  --light-gray: #e8e8e8;
-  --white: #ffffff;
-}
-
-$primary-color: var(--primary-color);
-$dark-mode-border: var(--dark-border);
-$darker-gray: var(--dark-surface);
-$dark-gray: var(--dark-surface-elevated);
-$light-gray: var(--light-gray);
-$white: var(--white);
-
-/* Applied on <html> by ThemeModeSync — covers app + MUI portals */
-html.dark-mode,
-.dark-mode {
-  --surface-color: #121417;
-  --surface-elevated: #1c1f24;
-  --border-color: #2e333b;
-  --text-color: #f2f2f2;
-  --text-muted: #a0a6ad;
-}
+// Color hex values live in `src/theme/tokens.ts` (single source of truth).
+// Generated CSS vars + Sass aliases: `_tokens.generated.scss`
+@import 'tokens.generated';

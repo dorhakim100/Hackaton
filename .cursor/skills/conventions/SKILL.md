@@ -56,7 +56,10 @@ src/
   services/http.service.ts
   services/i18n/register-locals.ts
   i18n.ts                     # i18next init (eng / heb)
-  theme/appTheme.ts           # MUI light/dark colorSchemes (aligned with CSS vars)
+  theme/tokens.ts             # SINGLE SOURCE OF TRUTH for colors
+  theme/appTheme.ts           # MUI theme — imports from tokens.ts
+  assets/styles/setup/variables.scss  # imports generated CSS vars from tokens
+  assets/styles/setup/_tokens.generated.scss  # AUTO — npm run theme:vars
   components/ThemeModeSync/   # syncs prefs → html.dark-mode + MUI setMode
   store/actions/              # *.actions.ts
   store/reducers/             # *.reducer.ts
@@ -166,13 +169,26 @@ When a nested component or a custom hook gains a second consumer, **promote** it
 - MUI is the main UI library
 - Do not style MUI primarily via inline `sx` / HTML style props for shared look — use SCSS (and CustomMui) unless a one-off exception is clearly better
 - Prefer CSS/SCSS for both regular elements and MUI overrides
-- Define shared tokens in `assets/styles/setup/`
+- Define shared tokens in `assets/styles/setup/` (generated) — see color SSOT below
+
+### Colors — single source of truth
+
+**Edit colors only in `src/theme/tokens.ts`.**
+
+| Consumer | How it gets colors |
+|----------|--------------------|
+| MUI | `appTheme.ts` imports `colorTokens` |
+| SCSS / CSS vars | `_tokens.generated.scss` via `npm run theme:vars` (also on `dev` / `build` / Vite plugin) |
+| Runtime dark mode | `ThemeModeSync` toggles `html.dark-mode` which remaps the same CSS vars |
+
+Do **not** hardcode hex colors in `appTheme.ts`, `variables.scss`, or component SCSS. Use CSS vars (`var(--primary-color)`) or Sass aliases (`$primary-color`). After changing `tokens.ts`, regenerate (`theme:vars`) if Vite is not already running.
 
 ### Dark mode (required)
 
-Single source of truth: `prefs.isDarkMode` in Redux (`systemModule`).
+Single source of truth for mode: `prefs.isDarkMode` in Redux (`systemModule`).
+Single source of truth for color values: `src/theme/tokens.ts`.
 
-`ThemeModeSync` (`src/components/ThemeModeSync/ThemeModeSync.tsx`) keeps everything aligned:
+`ThemeModeSync` (`src/components/ThemeModeSync/ThemeModeSync.tsx`) keeps mode aligned:
 
 1. Toggles **`html.dark-mode`** — CSS variables + SCSS (including MUI portals: Dialog, Menu, Select)
 2. Calls MUI **`setMode('dark' | 'light')`** — ThemeProvider color schemes in `src/theme/appTheme.ts`
@@ -183,7 +199,7 @@ Rules:
 - SCSS dark overrides use **`html.dark-mode &`** (or nested under `html.dark-mode`), **not** per-component `className="dark-mode"`
 - Do **not** sprinkle `prefs.isDarkMode ? 'dark-mode' : ''` on CustomMui roots — portals already inherit from `html`
 - Colors/surfaces go through CSS vars (`--surface-color`, `--text-color`, `--border-color`, …) so light/dark swap automatically
-- MUI palette lives in `appTheme` light/dark `colorSchemes` and must stay visually aligned with those CSS vars
+- MUI palette in `appTheme` must stay derived from `tokens.ts` — never diverge
 - Optional override props like `CustomSkeleton`'s `isDarkMode` are fine for edge cases; default to prefs / theme
 
 ## CustomMui

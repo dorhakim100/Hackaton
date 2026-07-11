@@ -1,5 +1,9 @@
 import { createTheme } from '@mui/material/styles'
 
+import { colorTokens } from './tokens'
+
+const { light, dark } = colorTokens
+
 export const appTheme = createTheme({
   cssVariables: {
     colorSchemeSelector: 'data-mui-color-scheme',
@@ -8,37 +12,43 @@ export const appTheme = createTheme({
     light: {
       palette: {
         primary: {
-          main: '#0b6e4f',
-          dark: '#084c37',
-          light: '#3d9b7a',
+          main: light.primary,
+          dark: light.primaryDark,
+          light: light.primaryLight,
         },
         background: {
-          default: '#f7f5f2',
-          paper: '#ffffff',
+          default: light.surface,
+          paper: light.surfaceElevated,
         },
         text: {
-          primary: '#1a1a1a',
-          secondary: '#5c5c5c',
+          primary: light.text,
+          secondary: light.textMuted,
         },
-        divider: '#e2ddd6',
+        divider: light.border,
+        error: {
+          main: light.danger,
+        },
       },
     },
     dark: {
       palette: {
         primary: {
-          main: '#3d9b7a',
-          dark: '#0b6e4f',
-          light: '#6bb89a',
+          main: dark.primary,
+          dark: dark.primaryDark,
+          light: dark.primaryLight,
         },
         background: {
-          default: '#121417',
-          paper: '#1c1f24',
+          default: dark.surface,
+          paper: dark.surfaceElevated,
         },
         text: {
-          primary: '#f2f2f2',
-          secondary: '#a0a6ad',
+          primary: dark.text,
+          secondary: dark.textMuted,
         },
-        divider: '#2e333b',
+        divider: dark.border,
+        error: {
+          main: dark.danger,
+        },
       },
     },
   },

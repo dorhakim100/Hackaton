@@ -20,6 +20,8 @@ User-facing copy: put strings in the component's `locals/eng.json` and `locals/h
 Exported feature cmps / pages: `export const Name = withSuspense(NameComponent)`. Parent may pass `isSuspense`, `fallback`, `fallbackSize`.
 
 Dark mode: only flip `prefs.isDarkMode`. `ThemeModeSync` sets `html.dark-mode` + MUI `setMode`. SCSS overrides use `html.dark-mode &` — do not hand-add `dark-mode` classes on cmps.
+
+Colors: edit only `src/theme/tokens.ts` (feeds MUI `appTheme` + generated SCSS CSS vars).
 ## Planning
 
 When the user says **start** / kickoff / begin planning, use `.cursor/skills/start/SKILL.md` (grill-me → write-a-prd → prd-to-plan).
