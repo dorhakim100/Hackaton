@@ -1,0 +1,49 @@
+.custom-toggle {
+  max-width: 100%;
+  overflow-x: auto;
+
+  .MuiToggleButtonGroup-grouped.Mui-selected {
+    color: $primary-color !important;
+  }
+
+  &:has(.toggle-badge) {
+    padding: 0.8rem;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .toggle-badge {
+    top: 0.5rem;
+    left: 0.5rem;
+    position: absolute;
+    z-index: 5;
+    color: $white;
+
+    span {
+      padding: 0;
+      border-radius: 50%;
+      height: 1.2rem;
+      width: 1.2rem;
+
+      svg {
+        padding: 2px;
+      }
+    }
+  }
+
+  &.dark-mode {
+    button:not(.Mui-selected) {
+      border: 1px solid $dark-mode-border;
+    }
+
+    .MuiToggleButtonGroup-grouped.Mui-selected {
+      background-color: $dark-gray !important;
+    }
+  }
+
+  .MuiToggleButtonGroup-groupedHorizontal {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+}

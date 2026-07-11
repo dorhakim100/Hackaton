@@ -1,0 +1,13 @@
+.custom-input {
+  &.dark-mode {
+    border: 1px solid $dark-mode-border !important;
+  }
+
+  .MuiOutlinedInput-root.Mui-focused {
+    box-shadow: none !important;
+
+    fieldset {
+      border-color: $primary-color !important;
+    }
+  }
+}

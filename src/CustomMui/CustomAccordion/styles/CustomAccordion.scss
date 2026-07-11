@@ -1,0 +1,37 @@
+.custom-accordion {
+  width: 100%;
+
+  .accordion-icon {
+    margin-inline-end: 0.8rem;
+  }
+
+  &.dark-mode {
+    .MuiAccordion-root {
+      background-color: $darker-gray !important;
+    }
+
+    .MuiPaper-root.dark-mode {
+      background-color: inherit;
+
+      .MuiAccordion-heading {
+        button {
+          background-color: inherit;
+          color: $light-gray;
+
+          .MuiAccordionSummary-expandIconWrapper {
+            color: $light-gray;
+          }
+        }
+      }
+    }
+
+    .MuiCollapse-root {
+      background-color: inherit;
+      color: $light-gray;
+    }
+  }
+}
+
+.accordion-content {
+  width: 100%;
+}

@@ -172,6 +172,8 @@ When a nested component or a custom hook gains a second consumer, **promote** it
 - Repeated MUI usage + app logic → wrap in `src/CustomMui/<Name>/`
 - See `src/CustomMui/CustomButton/CustomButton.tsx` as the pattern
 - Feature-specific UI stays in `src/components/` or under its single parent; only promote to CustomMui when reuse is real
+- Available primitives: `CustomButton`, `Spinner`, `CustomOptionsMenu`, `CustomAccordion`, `CustomAlertDialog`, `CustomInput`, `CustomLinearProgress`, `CustomSelect`, `CustomSkeleton`, `CustomStepper`, `CustomToggle`
+- Do **not** wrap CustomMui primitives with `withSuspense`
 
 ## Services
 
