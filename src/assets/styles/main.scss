@@ -1,0 +1,10 @@
+@import 'setup/variables.scss';
+@import 'setup/mixins.scss';
+
+@import 'basics/helpers.scss';
+@import 'basics/base.scss';
+
+@import '../../components/AppHeader/styles/AppHeader.scss';
+@import '../../pages/Home/styles/Home.scss';
+@import '../../CustomMui/CustomButton/styles/CustomButton.scss';
+@import '../../CustomMui/Spinner/styles/Spinner.scss';

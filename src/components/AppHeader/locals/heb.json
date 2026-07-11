@@ -1,0 +1,10 @@
+{
+  "title": "הקאתון",
+  "dark": "כהה",
+  "light": "בהיר",
+  "toggleDarkMode": "החלף מצב כהה",
+  "language": "שפה",
+  "langEng": "EN",
+  "langHeb": "עב",
+  "toggleSuspense": "החלף מצב Suspense"
+}

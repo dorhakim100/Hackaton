@@ -1,0 +1,29 @@
+.app-header-container {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-color);
+
+  .app-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .app-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}

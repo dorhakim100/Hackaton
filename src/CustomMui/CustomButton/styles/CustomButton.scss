@@ -1,0 +1,9 @@
+.custom-button-container {
+  text-transform: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+
+  &.icon {
+    border-radius: 0.5rem;
+  }
+}

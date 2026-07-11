@@ -1,0 +1,34 @@
+---
+description: Hackathon frontend defaults — always apply conventions, UX, and testing stance
+alwaysApply: true
+---
+
+# Hackaton Frontend
+
+## Always-on skills
+
+Read and follow these project skills throughout development:
+
+- `.cursor/skills/conventions/SKILL.md` — structure (nest single-consumer cmps; colocated `locals/eng`+`heb`; `withSuspense` exports), SCSS, CustomMui, services, Redux, reuse-first
+- `.cursor/skills/senior-ux/SKILL.md` — senior UX/UI, anti-AI-slop
+- `.cursor/skills/testing/SKILL.md` — **no tests unless explicitly requested**
+
+Format with Prettier using `.prettierrc.json` (single quotes, no semis, jsxSingleQuote, singleAttributePerLine).
+
+User-facing copy: put strings in the component's `locals/eng.json` and `locals/heb.json` — never a central locales dump.
+
+Exported feature cmps / pages: `export const Name = withSuspense(NameComponent)`. Parent may pass `isSuspense`, `fallback`, `fallbackSize`.
+
+## Planning
+
+When the user says **start** / kickoff / begin planning, use `.cursor/skills/start/SKILL.md` (grill-me → write-a-prd → prd-to-plan).
+
+Plans and PRDs live in `./plans/`.
+
+## MCPs
+
+Work PC has GitLab, Figma, and Jira MCPs. Prefer them for tickets, designs, and repo context before inventing.
+
+## Speed
+
+Demoable vertical slices > perfect architecture. Reuse existing modules first. No drive-by refactors.

@@ -1,0 +1,21 @@
+:root {
+  --primary-color: #0b6e4f;
+  --primary-color-dark: #084c37;
+  --primary-color-light: #3d9b7a;
+
+  --surface-color: #f7f5f2;
+  --surface-elevated: #ffffff;
+  --border-color: #e2ddd6;
+  --text-color: #1a1a1a;
+  --text-muted: #5c5c5c;
+
+  --danger-color: #c0392b;
+}
+
+.dark-mode {
+  --surface-color: #121417;
+  --surface-elevated: #1c1f24;
+  --border-color: #2e333b;
+  --text-color: #f2f2f2;
+  --text-muted: #a0a6ad;
+}
