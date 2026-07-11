@@ -4,9 +4,6 @@ import AccordionSummary from '@mui/material/AccordionSummary'
 import AccordionDetails from '@mui/material/AccordionDetails'
 import Typography from '@mui/material/Typography'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import { useSelector } from 'react-redux'
-
-import { RootState } from '../../store/store'
 
 export interface CustomAccordionProps {
   title: ReactNode
@@ -31,9 +28,6 @@ export function CustomAccordion({
   square,
   icon,
 }: CustomAccordionProps) {
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
   const summaryId = useId()
 
   const isControlled =
@@ -56,13 +50,8 @@ export function CustomAccordion({
   }, [isControlled, expanded, onChange, defaultExpanded])
 
   return (
-    <div
-      className={`custom-accordion ${className} ${
-        prefs.isDarkMode ? 'dark-mode' : ''
-      }`}
-    >
+    <div className={`custom-accordion ${className}`}>
       <Accordion
-        className={prefs.isDarkMode ? 'dark-mode' : ''}
         disableGutters={disableGutters}
         square={square}
         {...accordionProps}

@@ -1,5 +1,4 @@
 import { useMemo, type ReactNode } from 'react'
-import { useSelector } from 'react-redux'
 import Stepper from '@mui/material/Stepper'
 import Step from '@mui/material/Step'
 import StepLabel from '@mui/material/StepLabel'
@@ -8,7 +7,6 @@ import Divider from '@mui/material/Divider'
 import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt'
 import { useTranslation } from 'react-i18next'
 
-import { RootState } from '../../store/store'
 import { capitalizeFirstLetter } from '../../services/util.service'
 import { CustomButton } from '../CustomButton/CustomButton'
 
@@ -46,9 +44,6 @@ export function CustomStepper<TStage extends string = string>({
   stagesTitles,
 }: CustomStepperProps<TStage>) {
   const { i18n } = useTranslation()
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
 
   const activeIndex = useMemo(
     () => stages.findIndex((s) => s === activeStage),
@@ -89,9 +84,7 @@ export function CustomStepper<TStage extends string = string>({
       {resolvedTitle && (
         <>
           <Typography variant='h5'>{resolvedTitle}</Typography>
-          <Divider
-            className={`divider ${prefs.isDarkMode ? 'dark-mode' : ''}`}
-          />
+          <Divider className='divider' />
         </>
       )}
 
@@ -101,7 +94,7 @@ export function CustomStepper<TStage extends string = string>({
         <Stepper
           activeStep={activeIndex}
           alternativeLabel
-          className={`stepper ${prefs.isDarkMode ? 'dark-mode' : ''}`}
+          className='stepper'
         >
           {stages.map((stage, index) => (
             <Step key={stage}>

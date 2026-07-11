@@ -4,9 +4,7 @@ import MenuItem from '@mui/material/MenuItem'
 import FormControl from '@mui/material/FormControl'
 import Select, { type SelectChangeEvent } from '@mui/material/Select'
 import { Tooltip } from '@mui/material'
-import { useSelector } from 'react-redux'
 
-import { RootState } from '../../store/store'
 import { capitalizeFirstLetter } from '../../services/util.service'
 
 interface CustomSelectProps {
@@ -32,10 +30,6 @@ export function CustomSelect({
   tooltipTitle,
   valueLabels,
 }: CustomSelectProps) {
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
-
   function onSelectChange(event: SelectChangeEvent) {
     onChange(event.target.value)
   }
@@ -67,9 +61,7 @@ export function CustomSelect({
     <FormControl
       sx={{ m: 1, minWidth: 140 }}
       size='small'
-      className={`custom-select ${className} ${
-        prefs.isDarkMode ? 'dark-mode' : ''
-      }`}
+      className={`custom-select ${className}`}
     >
       <InputLabel id={`${label}-select-label`}>{label}</InputLabel>
       <Select
@@ -81,9 +73,7 @@ export function CustomSelect({
         onChange={onSelectChange}
         MenuProps={{
           PaperProps: {
-            className: `${
-              prefs.isDarkMode ? 'dark-mode' : ''
-            } ${className} select-paper`,
+            className: `${className} select-paper`.trim(),
           },
         }}
       >

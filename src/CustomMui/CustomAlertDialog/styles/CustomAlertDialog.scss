@@ -2,3 +2,18 @@
   display: grid;
   gap: 1rem;
 }
+
+.custom-alert-dialog-paper {
+  position: relative;
+  .loading-bar-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  html.dark-mode & {
+    background-color: $darker-gray;
+    color: $light-gray;
+  }
+}

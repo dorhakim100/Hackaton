@@ -1,5 +1,5 @@
 .select-paper {
-  &.dark-mode {
+  html.dark-mode & {
     outline: 1px solid rgba(255, 255, 255, 0.3) !important;
     background-color: $darker-gray !important;
   }
@@ -60,7 +60,7 @@
     }
   }
 
-  &.dark-mode {
+  html.dark-mode & {
     .MuiFormLabel-root {
       background-color: $dark-gray !important;
     }

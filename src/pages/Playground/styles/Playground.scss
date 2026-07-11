@@ -1,0 +1,58 @@
+.playground-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  .playground-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    h4 {
+      margin: 0;
+    }
+  }
+
+  .playground-back {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+
+  .playground-hint {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .playground-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: var(--surface-elevated);
+
+    h5 {
+      margin: 0;
+    }
+  }
+
+  .playground-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .playground-step-body {
+    padding: 1rem;
+    border: 1px dashed var(--border-color);
+    border-radius: 0.5rem;
+  }
+}

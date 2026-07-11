@@ -3,9 +3,6 @@ import TextField from '@mui/material/TextField'
 import InputAdornment from '@mui/material/InputAdornment'
 import { IconButton, Tooltip } from '@mui/material'
 import CloseIcon from '@mui/icons-material/Close'
-import { useSelector } from 'react-redux'
-
-import type { RootState } from '../../store/store'
 
 interface CustomInputProps {
   value: string
@@ -35,9 +32,6 @@ export function CustomInput({
   onBlur,
 }: CustomInputProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
 
   return (
     <TextField
@@ -49,9 +43,7 @@ export function CustomInput({
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`custom-input ${className} ${
-        prefs.isDarkMode ? 'dark-mode' : ''
-      }`}
+      className={`custom-input ${className}`}
       InputProps={{
         startAdornment: startIconFn ? (
           <InputAdornment position='start'>{startIconFn()}</InputAdornment>

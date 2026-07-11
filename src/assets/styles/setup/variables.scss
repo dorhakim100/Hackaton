@@ -25,6 +25,8 @@ $dark-gray: var(--dark-surface-elevated);
 $light-gray: var(--light-gray);
 $white: var(--white);
 
+/* Applied on <html> by ThemeModeSync — covers app + MUI portals */
+html.dark-mode,
 .dark-mode {
   --surface-color: #121417;
   --surface-elevated: #1c1f24;

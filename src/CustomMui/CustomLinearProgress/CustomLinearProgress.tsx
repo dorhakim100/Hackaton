@@ -50,7 +50,6 @@ export function CustomLinearProgress({
         sx={{
           height: 8,
           borderRadius: 4,
-          backgroundColor: 'lightgray',
           '& .MuiLinearProgress-bar': {
             backgroundColor: color,
           },

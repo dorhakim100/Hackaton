@@ -3,10 +3,10 @@ name: conventions
 description: >-
   Enforce this repo's React/TypeScript frontend conventions: folder structure,
   nested single-consumer components and custom hooks, colocated i18n locals
-  (eng/heb), withSuspense exports, SCSS, CustomMui, services, Redux, coding
-  style, and reuse-existing-first. Use when creating or editing components,
-  pages, services, store modules, styles, types, translations, or scaffolding
-  features.
+  (eng/heb), withSuspense exports, dark mode (html.dark-mode + MUI ThemeModeSync),
+  SCSS, CustomMui, services, Redux, coding style, and reuse-existing-first. Use
+  when creating or editing components, pages, services, store modules, styles,
+  types, translations, theming, or scaffolding features.
 ---
 
 # Frontend Conventions
@@ -56,6 +56,8 @@ src/
   services/http.service.ts
   services/i18n/register-locals.ts
   i18n.ts                     # i18next init (eng / heb)
+  theme/appTheme.ts           # MUI light/dark colorSchemes (aligned with CSS vars)
+  components/ThemeModeSync/   # syncs prefs → html.dark-mode + MUI setMode
   store/actions/              # *.actions.ts
   store/reducers/             # *.reducer.ts
   store/store.ts
@@ -164,8 +166,25 @@ When a nested component or a custom hook gains a second consumer, **promote** it
 - MUI is the main UI library
 - Do not style MUI primarily via inline `sx` / HTML style props for shared look — use SCSS (and CustomMui) unless a one-off exception is clearly better
 - Prefer CSS/SCSS for both regular elements and MUI overrides
-- Support dark mode via prefs / theme patterns already in the app when they exist
 - Define shared tokens in `assets/styles/setup/`
+
+### Dark mode (required)
+
+Single source of truth: `prefs.isDarkMode` in Redux (`systemModule`).
+
+`ThemeModeSync` (`src/components/ThemeModeSync/ThemeModeSync.tsx`) keeps everything aligned:
+
+1. Toggles **`html.dark-mode`** — CSS variables + SCSS (including MUI portals: Dialog, Menu, Select)
+2. Calls MUI **`setMode('dark' | 'light')`** — ThemeProvider color schemes in `src/theme/appTheme.ts`
+
+Rules:
+
+- Toggle dark mode only via `setPrefs({ ...prefs, isDarkMode })` — never set `html` class or MUI mode by hand in feature code
+- SCSS dark overrides use **`html.dark-mode &`** (or nested under `html.dark-mode`), **not** per-component `className="dark-mode"`
+- Do **not** sprinkle `prefs.isDarkMode ? 'dark-mode' : ''` on CustomMui roots — portals already inherit from `html`
+- Colors/surfaces go through CSS vars (`--surface-color`, `--text-color`, `--border-color`, …) so light/dark swap automatically
+- MUI palette lives in `appTheme` light/dark `colorSchemes` and must stay visually aligned with those CSS vars
+- Optional override props like `CustomSkeleton`'s `isDarkMode` are fine for edge cases; default to prefs / theme
 
 ## CustomMui
 

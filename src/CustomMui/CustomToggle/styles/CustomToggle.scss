@@ -31,7 +31,7 @@
     }
   }
 
-  &.dark-mode {
+  html.dark-mode & {
     button:not(.Mui-selected) {
       border: 1px solid $dark-mode-border;
     }

@@ -51,7 +51,11 @@ export function CustomAlertDialog({
     >
       <DialogTitle>{title}</DialogTitle>
       <div className='dialog-content'>{children}</div>
-      {shouldShowLoading && <LinearProgress />}
+      {shouldShowLoading && (
+        <div className='loading-bar-container'>
+          <LinearProgress />
+        </div>
+      )}
     </Dialog>
   )
 }

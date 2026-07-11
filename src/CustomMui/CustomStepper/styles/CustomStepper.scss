@@ -24,4 +24,10 @@
       gap: 0.5rem;
     }
   }
+
+  html.dark-mode & {
+    .divider {
+      border-color: $dark-mode-border;
+    }
+  }
 }

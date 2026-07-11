@@ -4,10 +4,8 @@ import MenuItem from '@mui/material/MenuItem'
 import { Tooltip } from '@mui/material'
 import { styled, alpha } from '@mui/material/styles'
 import type { MenuProps } from '@mui/material/Menu'
-import { useSelector } from 'react-redux'
 
 import { DropdownOption } from '../../types/DropdownOption'
-import { RootState } from '../../store/store'
 
 interface CustomOptionsMenuProps {
   options: DropdownOption[]
@@ -69,9 +67,6 @@ export function CustomOptionsMenu({
   className = '',
   tooltipTitle,
 }: CustomOptionsMenuProps) {
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const open = Boolean(anchorEl)
 
@@ -103,14 +98,14 @@ export function CustomOptionsMenu({
         trigger
       )}
       <StyledMenu
-        className={`${prefs.isDarkMode ? 'dark-mode' : ''} options-menu`}
+        className='options-menu'
         id='options-menu'
         anchorEl={anchorEl}
         open={open}
         onClose={onClose}
         slotProps={{
           paper: {
-            className: `${prefs.isDarkMode ? 'dark-mode' : ''} options-menu-paper`,
+            className: 'options-menu-paper',
           },
           list: {
             'aria-labelledby': 'options-menu-trigger',
@@ -120,7 +115,7 @@ export function CustomOptionsMenu({
         {options.map((option) => (
           <MenuItem
             key={option.title}
-            className={`${prefs.isDarkMode ? 'dark-mode' : ''} option-menu-item`}
+            className='option-menu-item'
             onClick={(ev) => {
               ev.stopPropagation()
               option.onClick()

@@ -1,0 +1,10 @@
+{
+  "title": "בקרות Suspense / טעינה",
+  "hint": "הדליקו isLoading כדי להכריח Spinner. שנו fallbackSize. isSuspense עוטף ב-React Suspense.",
+  "showLoading": "כפה isLoading",
+  "enableSuspense": "isSuspense פעיל",
+  "size": "fallbackSize",
+  "panelTitle": "פאנל הדגמה",
+  "panelBody": "התוכן מוסתר בזמן isLoading.",
+  "reload": "הבהב טעינה (1.5 שנ׳)"
+}

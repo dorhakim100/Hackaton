@@ -26,4 +26,11 @@
     align-items: center;
     gap: 0.5rem;
   }
+
+  .app-header-link {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primary-color);
+    padding: 0.35rem 0.5rem;
+  }
 }

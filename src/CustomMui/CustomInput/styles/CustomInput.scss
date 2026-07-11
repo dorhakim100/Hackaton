@@ -1,5 +1,5 @@
 .custom-input {
-  &.dark-mode {
+  html.dark-mode & {
     border: 1px solid $dark-mode-border !important;
   }
 

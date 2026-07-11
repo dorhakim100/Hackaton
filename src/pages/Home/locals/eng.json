@@ -1,5 +1,6 @@
 {
   "headline": "Ready to ship",
-  "body": "Minimal scaffold. Expand with vertical slices — services, store modules, CustomMui, and pages.",
-  "getStarted": "Get started"
+  "body": "Minimal scaffold. Expand with vertical slices — services, store modules, CustomMui, and pages. Open Playground to test UI primitives.",
+  "getStarted": "Get started",
+  "openPlayground": "Open playground"
 }

@@ -9,8 +9,8 @@ alwaysApply: true
 
 Read and follow these project skills throughout development:
 
-- `.cursor/skills/conventions/SKILL.md` — structure (nest single-consumer cmps; colocated `locals/eng`+`heb`; `withSuspense` exports), SCSS, CustomMui, services, Redux, reuse-first
-- `.cursor/skills/senior-ux/SKILL.md` — senior UX/UI, anti-AI-slop
+- `.cursor/skills/conventions/SKILL.md` — structure, i18n locals, withSuspense, **dark mode** (`html.dark-mode` + MUI ThemeModeSync), SCSS, CustomMui, Redux
+- `.cursor/skills/senior-ux/SKILL.md` — senior UX/UI, anti-AI-slop, both color modes
 - `.cursor/skills/testing/SKILL.md` — **no tests unless explicitly requested**
 
 Format with Prettier using `.prettierrc.json` (single quotes, no semis, jsxSingleQuote, singleAttributePerLine).
@@ -19,6 +19,7 @@ User-facing copy: put strings in the component's `locals/eng.json` and `locals/h
 
 Exported feature cmps / pages: `export const Name = withSuspense(NameComponent)`. Parent may pass `isSuspense`, `fallback`, `fallbackSize`.
 
+Dark mode: only flip `prefs.isDarkMode`. `ThemeModeSync` sets `html.dark-mode` + MUI `setMode`. SCSS overrides use `html.dark-mode &` — do not hand-add `dark-mode` classes on cmps.
 ## Planning
 
 When the user says **start** / kickoff / begin planning, use `.cursor/skills/start/SKILL.md` (grill-me → write-a-prd → prd-to-plan).

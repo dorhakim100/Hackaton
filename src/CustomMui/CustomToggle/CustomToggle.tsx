@@ -2,9 +2,6 @@ import type { ReactNode } from 'react'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import ToggleButton from '@mui/material/ToggleButton'
 import Badge from '@mui/material/Badge'
-import { useSelector } from 'react-redux'
-
-import { RootState } from '../../store/store'
 
 export interface ToggleOption {
   value: string
@@ -36,10 +33,6 @@ export function CustomToggle({
   isBadge = false,
   isReversedIcon = false,
 }: CustomToggleProps) {
-  const prefs = useSelector(
-    (stateSelector: RootState) => stateSelector.systemModule.prefs,
-  )
-
   return (
     <ToggleButtonGroup
       value={value}
@@ -48,9 +41,7 @@ export function CustomToggle({
         if (newValue !== null) onChange(newValue)
       }}
       aria-label={ariaLabel}
-      className={`custom-toggle no-scroll ${className} ${
-        prefs.isDarkMode ? 'dark-mode' : ''
-      }`}
+      className={`custom-toggle no-scroll ${className}`}
     >
       {options.map((opt) => (
         <ToggleButton

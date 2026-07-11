@@ -5,12 +5,12 @@
     margin-inline-end: 0.8rem;
   }
 
-  &.dark-mode {
+  html.dark-mode & {
     .MuiAccordion-root {
       background-color: $darker-gray !important;
     }
 
-    .MuiPaper-root.dark-mode {
+    .MuiPaper-root {
       background-color: inherit;
 
       .MuiAccordion-heading {

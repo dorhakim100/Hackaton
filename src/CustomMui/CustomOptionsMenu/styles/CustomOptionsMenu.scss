@@ -1,5 +1,5 @@
 .options-menu {
-  &.dark-mode {
+  html.dark-mode & {
     ul {
       color: $white;
     }
@@ -24,7 +24,7 @@
 }
 
 .options-menu-paper {
-  &.dark-mode {
+  html.dark-mode & {
     outline: 1px solid rgba(255, 255, 255, 0.3) !important;
     background-color: $darker-gray !important;
   }

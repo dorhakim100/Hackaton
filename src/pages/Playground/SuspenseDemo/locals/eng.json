@@ -1,0 +1,10 @@
+{
+  "title": "Suspense / loading controls",
+  "hint": "Toggle isLoading to force the Spinner fallback. Change fallbackSize. isSuspense wraps in React Suspense.",
+  "showLoading": "Force isLoading",
+  "enableSuspense": "isSuspense enabled",
+  "size": "fallbackSize",
+  "panelTitle": "Demo panel",
+  "panelBody": "This content hides while isLoading is true.",
+  "reload": "Flash loading (1.5s)"
+}
