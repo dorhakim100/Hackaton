@@ -34,33 +34,40 @@ a {
   color: inherit;
 }
 
-/* Temporary class toggled by ThemeModeSync during mode change */
-html.theme-transition,
-html.theme-transition body,
-html.theme-transition #root,
-html.theme-transition .app-container,
-html.theme-transition .page-container,
-html.theme-transition [class*='-container'],
-html.theme-transition .MuiPaper-root,
-html.theme-transition .MuiButton-root,
-html.theme-transition .MuiIconButton-root,
-html.theme-transition .MuiToggleButton-root,
-html.theme-transition .MuiOutlinedInput-root,
-html.theme-transition .MuiInputBase-root,
-html.theme-transition .MuiFormLabel-root,
-html.theme-transition .MuiDivider-root,
-html.theme-transition .MuiAccordion-root,
-html.theme-transition .MuiStepLabel-root,
-html.theme-transition .MuiLinearProgress-root,
-html.theme-transition .playground-section,
-html.theme-transition .app-header-container,
-html.theme-transition .app-header-link {
+/*
+  Theme animation:
+  - Primary path: View Transitions API (ThemeModeSync) — no per-element CSS cost
+  - Fallback: interpolate @property color vars on html only (see tokens.generated)
+    Children using var(--*) update as the vars change — do NOT transition `*`.
+*/
+html.theme-transition {
   transition:
-    background-color 0.4s ease,
-    color 0.4s ease,
-    border-color 0.4s ease,
-    fill 0.4s ease,
-    stroke 0.4s ease,
-    box-shadow 0.4s ease,
-    outline-color 0.4s ease !important;
+    --primary-color 0.35s ease,
+    --primary-color-dark 0.35s ease,
+    --primary-color-light 0.35s ease,
+    --surface-color 0.35s ease,
+    --surface-elevated 0.35s ease,
+    --border-color 0.35s ease,
+    --text-color 0.35s ease,
+    --text-muted 0.35s ease,
+    --danger-color 0.35s ease,
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition {
+    transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease;
 }

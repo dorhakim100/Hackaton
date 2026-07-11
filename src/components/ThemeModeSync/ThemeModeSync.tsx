@@ -5,7 +5,11 @@ import { useColorScheme } from '@mui/material/styles'
 
 import { RootState } from '../../store/store'
 
-const TRANSITION_MS = 420
+const FALLBACK_TRANSITION_MS = 400
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => { finished: Promise<void> }
+}
 
 /**
  * Single source of truth for dark mode:
@@ -13,7 +17,9 @@ const TRANSITION_MS = 420
  * - html.dark-mode (SCSS / CSS variables, including MUI portals)
  * - MUI color scheme (ThemeProvider)
  *
- * Adds a short `theme-transition` class so color swaps animate smoothly.
+ * Animation strategy (fast):
+ * 1. Prefer View Transitions API — one composited cross-fade, no per-node CSS
+ * 2. Fallback: animate registered CSS vars on `html` only (@property), not `*`
  */
 export function ThemeModeSync() {
   const isDarkMode = useSelector(
@@ -27,19 +33,35 @@ export function ThemeModeSync() {
     const skipAnimation = isFirstSync.current
     isFirstSync.current = false
 
-    if (!skipAnimation) {
-      root.classList.add('theme-transition')
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    const apply = () => {
+      root.classList.toggle('dark-mode', isDarkMode)
+      root.style.colorScheme = isDarkMode ? 'dark' : 'light'
+      setMode(isDarkMode ? 'dark' : 'light')
     }
 
-    root.classList.toggle('dark-mode', isDarkMode)
-    root.style.colorScheme = isDarkMode ? 'dark' : 'light'
-    setMode(isDarkMode ? 'dark' : 'light')
+    if (skipAnimation || prefersReducedMotion) {
+      apply()
+      return
+    }
 
-    if (skipAnimation) return
+    const doc = document as ViewTransitionDocument
+    if (typeof doc.startViewTransition === 'function') {
+      const transition = doc.startViewTransition(apply)
+      return () => {
+        void transition.finished.catch(() => undefined)
+      }
+    }
 
+    // Fallback browsers: interpolate CSS variables on html only
+    root.classList.add('theme-transition')
+    apply()
     const timeoutId = window.setTimeout(() => {
       root.classList.remove('theme-transition')
-    }, TRANSITION_MS)
+    }, FALLBACK_TRANSITION_MS)
 
     return () => {
       window.clearTimeout(timeoutId)

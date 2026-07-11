@@ -25,17 +25,23 @@ export function withSuspense<P extends object>(
       ...rest
     } = props
 
-    if (isLoading) return <FallbackCmp size={fallbackSize} />
+    const fallback = <FallbackCmp size={fallbackSize} />
 
-    const content = <Component {...(rest as P)} />
+    let content
+    if (isLoading) {
+      content = fallback
+    } else if (isSuspense) {
+      content = (
+        <Suspense fallback={fallback}>
+          <Component {...(rest as P)} />
+        </Suspense>
+      )
+    } else {
+      content = <Component {...(rest as P)} />
+    }
 
-    if (!isSuspense) return content
-
-    return (
-      <Suspense fallback={<FallbackCmp size={fallbackSize} />}>
-        {content}
-      </Suspense>
-    )
+    // Stable shell so theme transitions (and loading swaps) stay aligned
+    return <div className='with-suspense-container'>{content}</div>
   }
 
   const innerName =

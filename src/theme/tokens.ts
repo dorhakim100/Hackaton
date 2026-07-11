@@ -62,12 +62,34 @@ export const colorTokens = {
 
 export type ColorTokens = typeof colorTokens
 
+const ANIMATABLE_VARS: { name: string; initial: string }[] = [
+  { name: '--primary-color', initial: colorTokens.light.primary },
+  { name: '--primary-color-dark', initial: colorTokens.light.primaryDark },
+  { name: '--primary-color-light', initial: colorTokens.light.primaryLight },
+  { name: '--surface-color', initial: colorTokens.light.surface },
+  { name: '--surface-elevated', initial: colorTokens.light.surfaceElevated },
+  { name: '--border-color', initial: colorTokens.light.border },
+  { name: '--text-color', initial: colorTokens.light.text },
+  { name: '--text-muted', initial: colorTokens.light.textMuted },
+  { name: '--danger-color', initial: colorTokens.light.danger },
+]
+
 /** CSS custom-property + Sass alias file used by `variables.scss`. */
 export function buildThemeScss(tokens: ColorTokens = colorTokens): string {
   const { light, dark, shared } = tokens
 
+  const propertyBlocks = ANIMATABLE_VARS.map(
+    ({ name, initial }) => `@property ${name} {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: ${initial};
+}`,
+  ).join('\n\n')
+
   return `// AUTO-GENERATED from src/theme/tokens.ts — do not edit by hand.
 // Regenerate: npm run theme:vars (also runs on vite build/dev).
+
+${propertyBlocks}
 
 :root {
   --primary-color: ${light.primary};

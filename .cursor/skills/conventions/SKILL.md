@@ -108,7 +108,9 @@ Parent (consumer) may pass suspense controls **alongside** the component's real 
 Rules:
 
 - Implement the UI as an inner function (`NameComponent`); export `const Name = withSuspense(NameComponent)`
-- `withSuspense` strips `isSuspense` / `fallback` / `fallbackSize` before forwarding props to the inner cmp
+- `withSuspense` strips `isSuspense` / `fallback` / `fallbackSize` / `isLoading` before forwarding props to the inner cmp
+- `withSuspense` always renders a stable `.with-suspense-container` shell (loading fallback and content swap inside it) so theme transitions stay aligned
+- When a parent owns chrome (border/background), keep that chrome **outside** the suspense-wrapped child so loading does not unmount the transitioning surface
 - Default fallback is `src/CustomMui/Spinner/Spinner.tsx`
 - Do **not** wrap low-level CustomMui primitives (`CustomButton`, `Spinner`, etc.) — only feature `components/` and `pages/` (and nested feature children that are exported)
 - Optional: pair with `React.lazy` for code-splitting; `withSuspense` accepts lazy components
@@ -196,7 +198,7 @@ Single source of truth for color values: `src/theme/tokens.ts`.
 Rules:
 
 - Toggle dark mode only via `setPrefs({ ...prefs, isDarkMode })` — persists to localStorage via `systemService`; never set `html` class or MUI mode by hand in feature code
-- Theme transitions: `ThemeModeSync` adds `html.theme-transition` briefly; do not fight it with `transition: none` on surfaces
+- Theme transitions: prefer View Transitions API (fast). Fallback interpolates CSS vars on `html` only via `@property` — never `transition` on `*` / every node (that lags)
 - SCSS dark overrides use **`html.dark-mode &`** (or nested under `html.dark-mode`), **not** per-component `className="dark-mode"`
 - Do **not** sprinkle `prefs.isDarkMode ? 'dark-mode' : ''` on CustomMui roots — portals already inherit from `html`
 - Colors/surfaces go through CSS vars (`--surface-color`, `--text-color`, `--border-color`, …) so light/dark swap automatically

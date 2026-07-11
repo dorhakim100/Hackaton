@@ -13,7 +13,7 @@ function DemoPanelComponent() {
   const { t } = useTranslation(SUSPENSE_DEMO_NS)
 
   return (
-    <div className='suspense-demo-panel'>
+    <div className='suspense-demo-panel-content'>
       <Typography variant='h6'>{t('panelTitle')}</Typography>
       <p>{t('panelBody')}</p>
     </div>
@@ -68,11 +68,14 @@ function SuspenseDemoComponent() {
         <span>fallbackSize: {fallbackSize}</span>
       </div>
 
-      <DemoPanel
-        isLoading={isLoading}
-        isSuspense={isSuspense}
-        fallbackSize={fallbackSize}
-      />
+      {/* Stable chrome outside withSuspense so theme transition stays aligned while loading */}
+      <div className='suspense-demo-panel'>
+        <DemoPanel
+          isLoading={isLoading}
+          isSuspense={isSuspense}
+          fallbackSize={fallbackSize}
+        />
+      </div>
     </section>
   )
 }

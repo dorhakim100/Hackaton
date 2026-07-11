@@ -1,6 +1,60 @@
 // AUTO-GENERATED from src/theme/tokens.ts — do not edit by hand.
 // Regenerate: npm run theme:vars (also runs on vite build/dev).
 
+@property --primary-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b6e4f;
+}
+
+@property --primary-color-dark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #084c37;
+}
+
+@property --primary-color-light {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3d9b7a;
+}
+
+@property --surface-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f7f5f2;
+}
+
+@property --surface-elevated {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --border-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e2ddd6;
+}
+
+@property --text-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1a1a1a;
+}
+
+@property --text-muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5c5c5c;
+}
+
+@property --danger-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c0392b;
+}
+
 :root {
   --primary-color: #0b6e4f;
   --primary-color-dark: #084c37;
