@@ -212,6 +212,7 @@ Rules:
 - Feature-specific UI stays in `src/components/` or under its single parent; only promote to CustomMui when reuse is real
 - Available primitives: `CustomButton`, `Spinner`, `CustomOptionsMenu`, `CustomAccordion`, `CustomAlertDialog`, `CustomInput`, `CustomLinearProgress`, `CustomSelect`, `CustomSkeleton`, `CustomStepper`, `CustomToggle`
 - Do **not** wrap CustomMui primitives with `withSuspense`
+- Before new UI: follow `reuse-libraries` — check MUI first; suggest CustomMui when the pattern will repeat
 
 ## Services
 
@@ -232,10 +233,11 @@ Rules:
 ## Reuse-first (hackathon speed)
 
 1. Search existing components, CustomMui, services, hooks, types
-2. Extend what exists if it fits in < ~15 min of adaptation
-3. Only create new modules when nothing close exists
-4. Do not build abstractions "for later" — vertical slice for the demo first
-5. Skip over-engineering: no extra state libraries, no new folder paradigms, no drive-by refactors
+2. Check MUI / small proven libs per `reuse-libraries` before greenfield UI or deps
+3. Extend what exists if it fits in < ~15 min of adaptation
+4. Only create new modules when nothing close exists
+5. Do not build abstractions "for later" — vertical slice for the demo first
+6. Skip over-engineering: no alternate full UI libraries, no drive-by refactors
 
 ## MCPs
 

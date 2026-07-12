@@ -32,6 +32,7 @@ Before slicing, identify high-level decisions that are unlikely to change throug
 - Service boundaries (http.service + domain services)
 - Redux module boundaries
 - Figma / design system constraints (if Figma MCP available)
+- Libraries / CustomMui (follow `reuse-libraries`: MUI first, small libs OK, no alternate UI kit)
 
 These go in the plan header so every phase can reference them.
 

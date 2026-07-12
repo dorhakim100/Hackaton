@@ -44,4 +44,5 @@ Use the PRD from step 2. Produce the phased plan in `./plans/`. Get user approva
 - Announce transitions briefly: "Moving to write-a-prd" / "Moving to prd-to-plan"
 - If the user already has a PRD or answers, adapt — still follow each skill's process, skip only redundant interview questions
 - After the plan exists, stop. Do not start implementation unless the user asks
-- During this pipeline, also respect `conventions`, `senior-ux`, and `testing` skills when they become relevant later — not during planning
+- During planning, also follow `reuse-libraries` (MUI first, small libs OK, no alternate UI kit)
+- During this pipeline, also respect `conventions`, `senior-ux`, `animation-guidance`, and `testing` when they become relevant later — not during planning beyond library choices

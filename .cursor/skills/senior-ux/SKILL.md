@@ -38,7 +38,7 @@ Think like a senior product designer embedded on a frontend team — not a Dribb
 - Typography: purposeful hierarchy (size/weight/color), not font novelty for its own sake
 - Spacing rhythm from a small scale (4/8); align columns; avoid accidental gaps
 - States that feel designed: loading, empty, error, success, disabled, focus
-- Motion only when it clarifies (enter/exit, feedback) — 1–2 purposeful motions, not noise
+- Motion: follow `.cursor/skills/animation-guidance/SKILL.md` — subtle but noticeable; clarifies feedback, not decoration
 - Forms: labels, validation placement, keyboard flow, destructive actions confirmed
 
 ## Component checklist (before shipping UI)
